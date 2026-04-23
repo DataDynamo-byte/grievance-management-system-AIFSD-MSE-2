@@ -1,7 +1,13 @@
 import axios from 'axios';
 
+// In development: uses VITE_API_URL from .env (http://localhost:5000/api)
+// In production:  uses VITE_API_URL set on Render, OR falls back to the hardcoded Render backend URL
+const BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  'https://grievance-backend-ec9q.onrender.com/api';
+
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: BASE_URL,
 });
 
 // Attach JWT token to every request
